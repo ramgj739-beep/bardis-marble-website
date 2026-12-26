@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{SEO_TITLE}}</title>
+  <meta name="description" content="{{SEO_DESCRIPTION}}" />
+  <link rel="canonical" href="{{SEO_URL}}" />
+  <meta property="og:title" content="{{SEO_TITLE}}" />
+  <meta property="og:description" content="{{SEO_DESCRIPTION}}" />
+  <meta property="og:image" content="{{SEO_IMAGE}}" />
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script type="application/ld+json">{{JSON_LD}}</script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb">
+          <a href="/">الرئيسية</a> <span>/</span> <span>تواصل معنا</span>
+        </nav>
+        <h1>تواصل مع مصنع برديس</h1>
+        <p>يسعدنا الرد على استفساراتكم وتقديم عروض الأسعار للخامات والأعمال المخصصة عبر الهاتف أو الواتساب أو نموذج الرسائل.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <span class="section-label">بيانات المصنع</span>
+            <h2 class="section-title" style="font-size:1.65rem" id="contact-name">مصنع برديس للرخام والجرانيت</h2>
+            <div class="info-list" id="contact-info-list"></div>
+          </div>
+
+          <div class="form-card reveal">
+            <span class="section-label">أرسل استفسارك</span>
+            <h2 class="section-title" style="font-size:1.65rem;margin-bottom:0.4rem">نموذج طلب عرض سعر أو استشارة</h2>
+            <p style="margin:0 0 1.3rem;color:var(--text-dark-muted);font-size:0.94rem">سجل بياناتك وسيتواصل معك فريق المصنع مباشرة في أقرب وقت.</p>
+            <div id="inquiry-alert"></div>
+            <form id="inquiry-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="inq-name">الاسم الكامل *</label>
+                  <input type="text" id="inq-name" class="control" required placeholder="أدخل اسمك" />
+                </div>
+                <div class="form-group">
+                  <label for="inq-phone">رقم الهاتف / واتساب *</label>
+                  <input type="tel" id="inq-phone" class="control" required placeholder="مثال: 010xxxxxxxx" dir="ltr" />
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="inq-email">البريد الإلكتروني (اختياري)</label>
+                  <input type="email" id="inq-email" class="control" placeholder="name@example.com" dir="ltr" />
+                </div>
+                <div class="form-group">
+                  <label for="inq-product">الصنف المطلوب (اختياري)</label>
+                  <input type="text" id="inq-product" class="control" placeholder="مثال: رخام جلالة أو سلالم" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="inq-subject">موضوع الرسالة (اختياري)</label>
+                <input type="text" id="inq-subject" class="control" placeholder="استفسار عن سعر / مقاسات خاصة / زيارة المصنع" />
+              </div>
+              <div class="form-group">
+                <label for="inq-message">تفاصيل الاستفسار أو الطلب *</label>
+                <textarea id="inq-message" class="control" rows="4" required placeholder="اكتب نوع الرخام أو الجرانيت المطلوب، الكمية التقريبية، أو أي تفاصيل أخرى..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold btn-lg" style="width:100%" id="inq-submit">إرسال الاستفسار</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="map-frame reveal">
+          <iframe
+            id="google-map-iframe"
+            title="موقع مصنع برديس للرخام والجرانيت على خرائط Google"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=New%20Sohag%20Industrial%20Zone,%20Sohag,%20Egypt&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            allowfullscreen></iframe>
+        </div>
+        <div style="text-align:center;margin-top:1.1rem">
+          <a id="maps-direct-link" class="btn btn-dark" href="https://maps.app.goo.gl/CZ5QnAP86nNfT9m17?g_st=ac" target="_blank" rel="noopener">
+            فتح الموقع الدقيق في تطبيق خرائط Google ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div id="custom-sections-contact"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/contact.js"></script>
+</body>
+</html>

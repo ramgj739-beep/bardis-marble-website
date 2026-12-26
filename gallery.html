@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{SEO_TITLE}}</title>
+  <meta name="description" content="{{SEO_DESCRIPTION}}" />
+  <link rel="canonical" href="{{SEO_URL}}" />
+  <meta property="og:title" content="{{SEO_TITLE}}" />
+  <meta property="og:description" content="{{SEO_DESCRIPTION}}" />
+  <meta property="og:image" content="{{SEO_IMAGE}}" />
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script type="application/ld+json">{{JSON_LD}}</script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb">
+          <a href="/">الرئيسية</a> <span>/</span> <span>معرض الصور</span>
+        </nav>
+        <h1>معرض الصور والأعمال</h1>
+        <p>شاهد تفاصيل ألواح الرخام والجرانيت، المنتجات النهائية، وأعمال التركيب والتشطيبات المعمارية الفاخرة. اضغط على أي صورة لعرضها بالحجم الكامل.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="chips-row" id="album-tabs" style="margin-top:0;padding-top:0;border-top:none;margin-bottom:2rem"></div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="gallery-lightbox" aria-hidden="true">
+    <button class="lb-btn lb-close" id="lb-close" aria-label="إغلاق">×</button>
+    <button class="lb-btn lb-prev" id="lb-prev" aria-label="السابقة">›</button>
+    <button class="lb-btn lb-next" id="lb-next" aria-label="التالية">‹</button>
+    <div class="lightbox-inner">
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-caption">
+        <strong id="lb-title"></strong>
+        <p id="lb-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/gallery.js"></script>
+</body>
+</html>

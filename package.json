@@ -1,0 +1,33 @@
+{
+  "name": "bardis-marble-granite",
+  "version": "1.0.0",
+  "description": "مصنع برديس للرخام والجرانيت - موقع تجاري فاخر مع لوحة تحكم إدارية وقاعدة بيانات دائمة",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node src/seed.js"
+  },
+  "keywords": [
+    "marble",
+    "granite",
+    "egypt",
+    "sohag",
+    "bardis",
+    "رخام",
+    "جرانيت",
+    "برديس"
+  ],
+  "license": "PRIVATE",
+  "dependencies": {
+    "compression": "^1.8.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "multer": "^1.4.5-lts.2"
+  }
+}

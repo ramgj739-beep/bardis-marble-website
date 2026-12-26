@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="شعار مصنع برديس للرخام والجرانيت">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0d9a0"/>
+      <stop offset="48%" stop-color="#c8a45c"/>
+      <stop offset="100%" stop-color="#8c6a2b"/>
+    </linearGradient>
+    <linearGradient id="slabDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1e23"/>
+      <stop offset="100%" stop-color="#0d0d10"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer architectural octagon diamond -->
+  <polygon points="60,6 114,60 60,114 6,60" fill="url(#slabDark)" stroke="url(#goldGrad)" stroke-width="3"/>
+  <polygon points="60,15 105,60 60,105 15,60" fill="none" stroke="url(#goldGrad)" stroke-width="1" opacity="0.65"/>
+  <!-- Stylized geometric marble veining + architectural B monolith -->
+  <path d="M40 34 L66 34 C76 34 82 39 82 47 C82 53 78 57 72 59 C79 61 84 66 84 73 C84 82 77 88 65 88 L40 88 Z"
+        fill="none" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linejoin="round"/>
+  <line x1="40" y1="60" x2="72" y2="60" stroke="url(#goldGrad)" stroke-width="2.6"/>
+  <!-- Diagonal stone facet line -->
+  <line x1="25" y1="78" x2="94" y2="38" stroke="url(#goldGrad)" stroke-width="0.9" opacity="0.4"/>
+  <!-- Crown accent dot -->
+  <polygon points="60,22 64,26 60,30 56,26" fill="url(#goldGrad)"/>
+</svg>

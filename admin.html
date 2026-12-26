@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{{SEO_TITLE}}</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="/assets/logo.svg" alt="مصنع برديس" />
+        <h1>لوحة التحكم الإدارية</h1>
+        <p>مصنع برديس للرخام والجرانيت</p>
+      </div>
+      <div id="login-error"></div>
+      <form id="login-form" autocomplete="on">
+        <div class="field">
+          <label for="login-username">اسم المستخدم</label>
+          <input type="text" id="login-username" class="input" required autocomplete="username" placeholder="أدخل اسم المستخدم" />
+        </div>
+        <div class="field">
+          <label for="login-password">كلمة المرور</label>
+          <input type="password" id="login-password" class="input" required autocomplete="current-password" placeholder="أدخل كلمة المرور" />
+        </div>
+        <button type="submit" class="abtn abtn-gold" style="width:100%;padding:0.82rem" id="login-btn">تسجيل الدخول</button>
+      </form>
+      <div style="text-align:center;margin-top:1.2rem">
+        <a href="/" style="color:var(--a-muted);font-size:0.86rem">← العودة إلى الموقع الرئيسي</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Admin Shell -->
+  <div id="admin-shell" class="admin-shell hidden">
+    <aside class="sidebar" id="admin-sidebar">
+      <div class="side-brand">
+        <img src="/assets/logo.svg" alt="شعار برديس" />
+        <div>
+          <strong>إدارة مصنع برديس</strong>
+          <span id="admin-user-label">مدير النظام</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="side-nav">
+        <button class="side-btn active" data-tab="stats">📊 الإحصائيات</button>
+        <button class="side-btn" data-tab="products">🪨 إدارة المنتجات</button>
+        <button class="side-btn" data-tab="prices">💰 إدارة الأسعار</button>
+        <button class="side-btn" data-tab="gallery">🖼️ الصور والمعارض</button>
+        <button class="side-btn" data-tab="content">📝 محتوى الموقع</button>
+        <button class="side-btn" data-tab="inquiries">📨 الطلبات والاستفسارات <span class="badge-count hidden" id="inq-badge">0</span></button>
+        <button class="side-btn" data-tab="settings">🔐 الأمان والتصنيفات</button>
+      </nav>
+
+      <div class="side-footer">
+        <a href="/" target="_blank" class="abtn abtn-ghost" style="width:100%">معاينة الموقع ↗</a>
+        <button id="logout-btn" class="abtn abtn-danger" style="width:100%">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <button class="mobile-toggle" id="sidebar-toggle" aria-label="القائمة">☰</button>
+          <h1 class="topbar-title" id="topbar-title">الإحصائيات العامة</h1>
+        </div>
+        <button id="refresh-btn" class="abtn abtn-ghost abtn-sm">تحديث البيانات</button>
+      </header>
+
+      <main class="content" id="tab-content">
+        <div class="panel">جاري تحميل البيانات...</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Product Modal -->
+  <div class="modal-backdrop" id="product-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="pm-title">إضافة منتج جديد</h3>
+        <button type="button" class="abtn abtn-ghost abtn-sm" id="pm-close">إغلاق ×</button>
+      </div>
+      <div id="pm-alert"></div>
+      <form id="product-form">
+        <input type="hidden" id="pm-id" />
+        <div class="form-row">
+          <div class="field">
+            <label>اسم الرخام أو الجرانيت *</label>
+            <input type="text" id="pm-name" class="input" required placeholder="مثال: رخام جلالة إكسترا" />
+          </div>
+          <div class="field">
+            <label>التصنيف</label>
+            <select id="pm-category" class="select"></select>
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="field">
+            <label>السعر (اختياري)</label>
+            <input type="number" step="0.01" min="0" id="pm-price" class="input" placeholder="مثال: 950" />
+          </div>
+          <div class="field">
+            <label>وحدة السعر</label>
+            <input type="text" id="pm-unit" class="input" value="ج.م / م²" />
+          </div>
+          <div class="field">
+            <label>حالة التوفر</label>
+            <select id="pm-availability" class="select">
+              <option value="متوفر">متوفر</option>
+              <option value="متوفر بالطلب">متوفر بالطلب</option>
+              <option value="غير متوفر حاليًا">غير متوفر حاليًا</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="checkbox-row"><input type="checkbox" id="pm-hide-price" /> إخفاء السعر وعرض "السعر عند الاستفسار"</label>
+          <div style="display:flex;gap:1.2rem;flex-wrap:wrap">
+            <label class="checkbox-row"><input type="checkbox" id="pm-featured" /> عرض في أبرز المنتجات</label>
+            <label class="checkbox-row"><input type="checkbox" id="pm-active" checked /> ظاهر للزوار</label>
+          </div>
+        </div>
+        <div class="form-row" style="margin-top:0.85rem">
+          <div class="field">
+            <label>اللون</label>
+            <input type="text" id="pm-color" class="input" placeholder="مثال: أبيض بعروق ذهبية" />
+          </div>
+          <div class="field">
+            <label>بلد المنشأ</label>
+            <input type="text" id="pm-origin" class="input" placeholder="مثال: مصر – أسوان / إيطاليا" />
+          </div>
+        </div>
+        <div class="field">
+          <label>المقاسات المتاحة</label>
+          <input type="text" id="pm-sizes" class="input" placeholder="مثال: ألواح، 60×60، سمك 2 أو 3 سم، وتفصيل حسب الطلب" />
+        </div>
+        <div class="field">
+          <label>الاستخدامات</label>
+          <input type="text" id="pm-uses" class="input" placeholder="مثال: الأرضيات، المطابخ، السلالم، الحوائط" />
+        </div>
+        <div class="field">
+          <label>الوصف التفصيلي</label>
+          <textarea id="pm-description" class="textarea" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label>المواصفات الفنية (سطر لكل مواصفة بصيغة: العنوان: القيمة)</label>
+          <textarea id="pm-specs" class="textarea" rows="3" placeholder="التشطيب: لامع&#10;السمك المتاح: 2 سم - 3 سم"></textarea>
+        </div>
+
+        <div class="field">
+          <label>إضافة صور للمنتج (يمكنك اختيار أكثر من صورة من الهاتف أو الكمبيوتر)</label>
+          <input type="file" id="pm-files" class="input" accept="image/*" multiple />
+        </div>
+
+        <div id="pm-existing-images" class="hidden" style="margin-bottom:1rem">
+          <label style="font-size:0.86rem;font-weight:700;color:var(--a-muted)">الصور الحالية للمنتج:</label>
+          <div class="prod-img-list" id="pm-images-grid"></div>
+        </div>
+
+        <div style="display:flex;gap:0.75rem;justify-content:flex-end;flex-wrap:wrap">
+          <button type="button" class="abtn abtn-ghost" id="pm-cancel">إلغاء</button>
+          <button type="submit" class="abtn abtn-gold" id="pm-save">حفظ المنتج</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="admin-toast"></div>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

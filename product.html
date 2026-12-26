@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{SEO_TITLE}}</title>
+  <meta name="description" content="{{SEO_DESCRIPTION}}" />
+  <link rel="canonical" href="{{SEO_URL}}" />
+  <meta property="og:title" content="{{SEO_TITLE}}" />
+  <meta property="og:description" content="{{SEO_DESCRIPTION}}" />
+  <meta property="og:image" content="{{SEO_IMAGE}}" />
+  <meta property="og:type" content="product" />
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script type="application/ld+json">{{JSON_LD}}</script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner" style="padding:2.6rem 0 2.2rem">
+      <div class="container">
+        <nav class="breadcrumb" id="product-breadcrumb">
+          <a href="/">الرئيسية</a> <span>/</span> <a href="/products">المنتجات</a> <span>/</span> <span>تفاصيل المنتج</span>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" id="product-detail-container">
+        <p style="text-align:center;color:var(--text-dark-muted)">جاري تحميل تفاصيل المنتج...</p>
+      </div>
+    </section>
+
+    <section class="section section-sand" id="related-section" style="display:none">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label">اقتراحات مشابهة</span>
+            <h2 class="section-title">خامات أخرى قد تهمك</h2>
+          </div>
+          <a href="/products" class="btn btn-outline-dark btn-sm">جميع المنتجات</a>
+        </div>
+        <div class="products-grid" id="related-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="detail-lightbox" aria-hidden="true">
+    <button class="lb-btn lb-close" id="dlb-close" aria-label="إغلاق">×</button>
+    <div class="lightbox-inner">
+      <img id="dlb-img" src="" alt="" />
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/product-detail.js"></script>
+</body>
+</html>
