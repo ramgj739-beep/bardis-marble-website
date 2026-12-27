@@ -152,5 +152,12 @@
 
   <script src="/js/common.js"></script>
   <script src="/js/home.js"></script>
+  <script>
+setTimeout(function(){
+  document.querySelectorAll('#preloader,.preloader,#loader,.loader,.loading-screen').forEach(function(e){e.style.display='none';});
+  document.body.style.opacity='1';
+  document.body.style.visibility='visible';
+},1500);
+  </script>
 </body>
 </html>
