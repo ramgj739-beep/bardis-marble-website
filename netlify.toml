@@ -1,0 +1,19 @@
+[[redirects]]
+  from = "/css/*"
+  to = "/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/js/*"
+  to = "/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/assets/images/*"
+  to = "/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/assets/*"
+  to = "/:splat"
+  status = 200
