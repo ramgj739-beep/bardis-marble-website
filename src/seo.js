@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { db, getAllSettings, hydrateProduct } = require('./db');
 
-const VIEWS_DIR = path.join(__dirname, '..', 'views');
+const VIEWS_DIR = path.join(__dirname, '..', 'public');
 
 function escapeHtml(value) {
   return String(value ?? '')
