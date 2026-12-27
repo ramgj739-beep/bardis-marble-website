@@ -152,12 +152,11 @@
 
   <script src="/js/common.js"></script>
   <script src="/js/home.js"></script>
-  <script>
-setTimeout(function(){
-  document.querySelectorAll('#preloader,.preloader,#loader,.loader,.loading-screen').forEach(function(e){e.style.display='none';});
-  document.body.style.opacity='1';
-  document.body.style.visibility='visible';
-},1500);
-  </script>
+  <style>
+[class*="loader"],[id*="loader"],[class*="preloader"],[id*="preloader"],[class*="loading"],[id*="loading"]{display:none!important}
+.reveal{opacity:1!important;transform:none!important;visibility:visible!important}
+body{opacity:1!important;visibility:visible!important;overflow:auto!important}
+  </style>
+
 </body>
 </html>
