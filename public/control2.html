@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة تحكم برديس</title>
+<style>body{font-family:sans-serif;background:#141414;color:#fff;margin:0;padding:16px}input,select,button{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box}button{background:#c9a24b;font-weight:bold}.card{background:#222;border-radius:12px;padding:12px;margin:12px 0}.card img{width:100%;border-radius:8px}h2{color:#c9a24b}</style></head>
+<body><h2>لوحة تحكم مصنع برديس</h2>
+<div id="login"><input id="u" placeholder="اسم المستخدم"><input id="p" type="password" placeholder="كلمة المرور"><button onclick="login()">دخول</button><p id="m"></p></div>
+<div id="app" style="display:none"><div id="stats"></div><h3>المنتجات</h3><div id="list"></div><h3>التصنيفات</h3><div id="cats"></div></div>
+<script>
+async function api(u,o){const r=await fetch(u,o);const d=await r.json().catch(()=>({}));if(!r.ok)throw d;return d;}
+async function login(){try{await api('/api/admin/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u.value.trim(),password:p.value})});load();}catch(e){m.textContent=e.error||'بيانات غلط';}}
+async function load(){try{await api('/api/admin/auth/me');}catch(e){return;}
+loginDiv=document.getElementById('login');loginDiv.style.display='none';app.style.display='block';
+const s=await api('/api/admin/stats');stats.innerHTML='<div class="card">المنتجات: '+(s.total_products??s.products_count??'')+'<br>الاستفسارات: '+(s.total_inquiries??'')+'</div>';
+const d=await api('/api/admin/products');
+list.innerHTML=d.products.map(x=>'<div class="card">'+(x.images&&x.images[0]?'<img src="'+x.images[0].url+'">':'')+'<h3>'+x.name+'</h3><p>'+(x.category_name||'')+' | '+(x.availability||'')+'</p><p>'+(x.description||'')+'</p></div>').join('');
+const c=await api('/api/admin/categories');cats.innerHTML=c.categories.map(x=>'<div class="card">'+x.name_ar+' ('+x.product_count+')</div>').join('');}
+load();
+</script></body></html>
