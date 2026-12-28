@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دخول لوحة التحكم</title></head>
+<body style="font-family:sans-serif;padding:24px">
+<h2>تسجيل الدخول</h2>
+<input id="u" placeholder="اسم المستخدم" style="display:block;width:100%;padding:12px;margin:8px 0">
+<input id="p" type="password" placeholder="كلمة المرور" style="display:block;width:100%;padding:12px;margin:8px 0">
+<button id="b" style="width:100%;padding:12px">دخول</button>
+<p id="m"></p>
+<script>
+b.onclick=async()=>{
+ m.textContent='جاري الدخول...';
+ try{
+  const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u.value.trim(),password:p.value})});
+  const d=await r.json().catch(()=>({}));
+  if(r.ok){location.href='/admin.html';}
+  else{m.textContent=d.error||('خطأ '+r.status);}
+ }catch(e){m.textContent='الطلب موصلش للسيرفر';}
+};
+</script></body></html>
