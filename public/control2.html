@@ -1,6 +1,6 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:sans-serif;background:#141414;color:#fff;padding:16px}input,textarea,select,button{width:100%;padding:12px;margin:5px 0;border-radius:8px;border:0;box-sizing:border-box;font-size:15px}button{background:#c9a24b;font-weight:bold}.del{background:#a33;color:#fff}.card{background:#222;border-radius:12px;padding:12px;margin:14px 0}.card img{width:100%;border-radius:8px}h2,h3{color:#c9a24b}label{color:#c9a24b;font-size:13px}</style></head>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:sans-serif;background:#141414;color:#fff;padding:16px}input,textarea,select,button{width:100%;padding:12px;margin:5px 0;border-radius:8px;border:0;box-sizing:border-box;font-size:15px}button{background:#c9a24b;font-weight:bold}.del{background:#a33;color:#fff}.card{background:#222;border-radius:12px;padding:12px;margin:14px 0}.card img{width:100%;border-radius:8px}h2,h3{color:#c9a24b}label{color:#c9a24b;font-size:13px}#msg{color:#ffcc66;word-break:break-all}</style></head>
 <body><h2>لوحة تحكم مصنع برديس</h2>
-<div id="loginBox"><input id="usr" placeholder="اسم المستخدم"><input id="pwd" type="password" placeholder="كلمة المرور"><button onclick="doLogin()">دخول</button></div>
+<div id="loginBox"><input id="usr" placeholder="اسم المستخدم أو الإيميل"><input id="pwd" type="password" placeholder="كلمة المرور"><button onclick="doLogin()">دخول</button></div>
 <p id="msg"></p><div id="app" style="display:none">
 <h3>بيانات المصنع</h3><div class="card" id="settings"></div>
 <h3>التصنيفات</h3><div id="catsBox"></div><div class="card"><input id="newCat" placeholder="اسم تصنيف جديد"><button onclick="addCat()">إضافة تصنيف</button></div>
@@ -10,13 +10,22 @@
 <script>
 var products=[],cats=[],settings={};
 function el(id){return document.getElementById(id)}
-function req(u,m,body,cb){var x=new XMLHttpRequest();x.open(m,u);if(body&&!(body instanceof FormData))x.setRequestHeader('Content-Type','application/json');var t=localStorage.getItem('token');if(t)x.setRequestHeader('Authorization','Bearer '+t);x.onload=function(){var d={};try{d=JSON.parse(x.responseText)}catch(e){}cb(x.status,d)};x.onerror=function(){cb(0,{})};x.send(body?(body instanceof FormData?body:JSON.stringify(body)):null);}
+function req(u,m,body,cb){var x=new XMLHttpRequest();x.open(m,u);if(body&&!(body instanceof FormData))x.setRequestHeader('Content-Type','application/json');var t=localStorage.getItem('token');if(t)x.setRequestHeader('Authorization','Bearer '+t);x.onload=function(){var d={};try{d=JSON.parse(x.responseText)}catch(e){d={raw:x.responseText}}cb(x.status,d)};x.onerror=function(){cb(0,{})};x.send(body?(body instanceof FormData?body:JSON.stringify(body)):null);}
 function note(t){el('msg').textContent=t;window.scrollTo(0,0);}
-function doLogin(){el('msg').textContent='جاري الدخول...';req('/api/admin/auth/login','POST',{username:el('usr').value.trim(),password:el('pwd').value},function(s,d){if(s>=300){el('msg').textContent='بيانات غلط';return}var t=d.token||d.accessToken;if(t)localStorage.setItem('token',t);load();});}
+function findToken(d){if(!d||typeof d!=='object')return null;for(var k in d){if(/token/i.test(k)&&typeof d[k]==='string')return d[k];var r=findToken(d[k]);if(r)return r;}return null;}
+function doLogin(){var u=el('usr').value.trim(),p=el('pwd').value;localStorage.removeItem('token');
+var tries=[['/api/admin/auth/login',{username:u,password:p}],['/api/admin/auth/login',{email:u,password:p}],['/api/auth/login',{username:u,password:p}],['/api/auth/login',{email:u,password:p}],['/api/admin/login',{username:u,password:p}],['/api/login',{username:u,password:p}]];
+var i=0,log=[];
+function next(){if(i>=tries.length){note('فشل الدخول: '+log.join(' | '));return;}
+var t=tries[i++];el('msg').textContent='بيجرّب '+t[0]+' ...';
+req(t[0],'POST',t[1],function(s,d){log.push(t[0]+'='+s);
+if(s<300){var tok=findToken(d);if(tok)localStorage.setItem('token',tok);note('دخل بنجاح من '+t[0]);load();return;}
+next();});}
+next();}
 function load(){req('/api/admin/settings','GET',null,function(s,d){settings=d.settings||d||{};renderSettings();});
-req('/api/admin/inquiries','GET',null,function(s,d){var a=d.inquiries||d||[];el('inq').innerHTML=a.length?a.map(function(x){return '<div class="card">'+JSON.stringify(x)+'</div>'}).join(''):'<div class="card">لا توجد استفسارات</div>';});
-req('/api/admin/categories','GET',null,function(s,d){cats=d.categories||d||[];renderCats();
-req('/api/admin/products','GET',null,function(s2,d2){if(s2>=300){el('msg').textContent='سجل دخول الأول';return}products=d2.products||d2||[];el('loginBox').style.display='none';el('app').style.display='block';el('msg').textContent='';render();});});}
+req('/api/admin/inquiries','GET',null,function(s,d){var a=d.inquiries||d||[];if(!a.length)a=[];el('inq').innerHTML=a.length?a.map(function(x){return '<div class="card">'+JSON.stringify(x)+'</div>'}).join(''):'<div class="card">لا توجد استفسارات</div>';});
+req('/api/admin/categories','GET',null,function(s,d){cats=d.categories||d||[];if(!cats.length)cats=[];renderCats();
+req('/api/admin/products','GET',null,function(s2,d2){if(s2>=300){note('الدخول نجح بس المنتجات رفضت: '+s2+' '+JSON.stringify(d2).slice(0,100));return}products=d2.products||d2||[];el('loginBox').style.display='none';el('app').style.display='block';render();});});}
 function renderSettings(){var h='';for(var k in settings){if(typeof settings[k]==='object')continue;h+='<label>'+k+'</label><input id="set_'+k+'" value="'+String(settings[k]).replace(/"/g,'&quot;')+'">';}h+='<button onclick="saveSettings()">حفظ بيانات المصنع</button>';el('settings').innerHTML=h;}
 function saveSettings(){var body={};for(var k in settings){if(typeof settings[k]==='object')continue;body[k]=el('set_'+k).value;}
 req('/api/admin/settings','PUT',body,function(s,d){note('حفظ البيانات: '+s+' '+JSON.stringify(d).slice(0,100));});}
@@ -24,12 +33,12 @@ function renderCats(){el('nCat').innerHTML=cats.map(function(c){return '<option 
 el('catsBox').innerHTML=cats.map(function(c,i){return '<div class="card"><input id="catName'+i+'" value="'+(c.name_ar||c.name||'')+'"><button onclick="saveCat('+i+')">حفظ التصنيف</button><button class="del" onclick="delCat('+i+')">حذف التصنيف</button></div>'}).join('');}
 function saveCat(i){var c=cats[i];req('/api/admin/categories/'+c.id,'PUT',Object.assign({},c,{name_ar:el('catName'+i).value,name:el('catName'+i).value}),function(s){note('حفظ تصنيف: '+s);load();});}
 function delCat(i){if(!confirm('حذف التصنيف؟'))return;req('/api/admin/categories/'+cats[i].id,'DELETE',null,function(s){note('حذف تصنيف: '+s);load();});}
-function addCat(){req('/api/admin/categories','POST',{name_ar:el('newCat').value,name:el('newCat').value},function(s,d){note('إضافة تصنيف: '+s+' '+JSON.stringify(d).slice(0,100));load();});}
+function addCat(){req('/api/admin/categories','POST',{name_ar:el('newCat').value,name:el('newCat').value},function(s,d){note('إضافة تصنيف: '+s);load();});}
 function render(){el('out').innerHTML=products.map(function(x,i){return '<div class="card">'+(x.images&&x.images[0]?'<img src="'+(x.images[0].url||x.images[0])+'">':'')+'<input id="name'+i+'" value="'+(x.name||'').replace(/"/g,'&quot;')+'"><textarea id="desc'+i+'">'+(x.description||'')+'</textarea><input id="price'+i+'" placeholder="السعر" value="'+(x.price||'')+'"><select id="cat'+i+'">'+cats.map(function(c){return '<option value="'+c.id+'"'+(c.id==x.category_id?' selected':'')+'>'+(c.name_ar||c.name)+'</option>'}).join('')+'</select><input type="file" id="img'+i+'" accept="image/*"><button onclick="save('+i+')">حفظ التعديل</button><button class="del" onclick="del('+i+')">حذف المنتج</button></div>'}).join('');}
 function save(i){var x=products[i];var body=Object.assign({},x,{name:el('name'+i).value,description:el('desc'+i).value,price:el('price'+i).value||null,category_id:el('cat'+i).value});delete body.images;
 req('/api/admin/products/'+x.id,'PUT',body,function(s,d){note('حفظ منتج: '+s+' '+JSON.stringify(d).slice(0,100));
 var f=el('img'+i).files[0];if(f){var fd=new FormData();fd.append('image',f);req('/api/admin/products/'+x.id+'/images','POST',fd,function(s2){note('صورة: '+s2);});}});}
 function del(i){if(!confirm('متأكد تحذف '+products[i].name+'؟'))return;req('/api/admin/products/'+products[i].id,'DELETE',null,function(s){note('حذف: '+s);load();});}
-function addProduct(){req('/api/admin/products','POST',{name:el('nName').value,description:el('nDesc').value,category_id:el('nCat').value,price:el('nPrice').value||null},function(s,d){note('إضافة منتج: '+s+' '+JSON.stringify(d).slice(0,100));load();});}
-load();
+function addProduct(){req('/api/admin/products','POST',{name:el('nName').value,description:el('nDesc').value,category_id:el('nCat').value,price:el('nPrice').value||null},function(s,d){note('إضافة منتج: '+s);load();});}
+if(localStorage.getItem('token'))load();
 </script></body></html>
