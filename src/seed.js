@@ -20,7 +20,7 @@ function ensureDefaultImagesCopied() {
 
 function seedAdmin() {
   const existingCount = db.prepare('SELECT COUNT(*) AS c FROM admins').get().c;
-  if (existingCount > 0) return false;
+  
 
   const username = (process.env.ADMIN_USERNAME || '').trim();
   const password = process.env.ADMIN_PASSWORD || '';
@@ -30,6 +30,7 @@ function seedAdmin() {
   }
 
   const hash = hashPassword(password);
+  if (existingCount > 0) { db.prepare('UPDATE admins SET username=?, password_hash=?').run(username, hash); return true; }
   db.prepare(
     'INSERT INTO admins (username, password_hash, display_name, role) VALUES (?, ?, ?, ?)'
   ).run(username, hash, 'إدارة مصنع برديس', 'admin');
