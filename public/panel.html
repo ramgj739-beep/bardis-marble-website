@@ -12,7 +12,7 @@
 b.onclick=async()=>{
  m.textContent='جاري الدخول...';
  try{
-  const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u.value.trim(),password:p.value})});
+  const r=await fetch('/api/admin/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u.value.trim(),password:p.value})});
   const d=await r.json().catch(()=>({}));
   if(r.ok){location.href='/admin.html';}
   else{m.textContent=d.error||('خطأ '+r.status);}
